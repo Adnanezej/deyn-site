@@ -18,10 +18,10 @@
 
 <main>
   <h1>Politique de confidentialité</h1>
-  <p class="updated">Application Android DEYN (identifiant <code>ma.deyn.app</code>) — mise à jour le 29 novembre 2026.</p>
+  <p class="updated">Application Android DEYN (identifiant <code>ma.deyn.app</code>) — mise à jour le 7 décembre 2026.</p>
 
   <p>DEYN est un carnet de dettes : noter ce qu'une personne vous doit et ce que vous devez, suivre les
-  remboursements et, si l'autre personne utilise aussi DEYN, lui faire confirmer la dette. Cette page explique
+  remboursements et, si l'autre personne utilise aussi DEYN, partager la dette avec elle. Cette page explique
   quelles données l'application traite, pourquoi, avec qui elles sont partagées et comment les supprimer.</p>
 
   <div class="card">
@@ -30,6 +30,8 @@
       <li>DEYN est gratuite et affiche des annonces Google AdMob (bas de l'accueil, liste des contacts). Vos
       dettes, vos contacts et votre adresse e-mail ne sont jamais transmis aux annonceurs (§6).</li>
       <li>Aucune donnée vendue ; DEYN ne fait pas de statistiques d'usage.</li>
+      <li>Connexion par adresse e-mail et mot de passe, ou avec votre compte Google. Votre mot de passe n'est
+      lisible par personne, pas même par DEYN, et n'est jamais gardé sur le téléphone.</li>
       <li>Votre carnet de contacts est privé : seuls les contacts que vous choisissez sont enregistrés.</li>
       <li>Une dette n'est visible par l'autre personne que si elle a un compte DEYN et que vous la lui envoyez.</li>
       <li>Vous pouvez supprimer une dette ou votre compte à tout moment depuis l'application.</li>
@@ -47,10 +49,15 @@
     </thead>
     <tbody>
       <tr>
-        <td><strong>Compte</strong> : adresse e-mail, prénom et nom, photo de profil (facultative), préférences de
-        notification.</td>
-        <td>Vous connecter (code à usage unique envoyé par e-mail), vous identifier auprès des personnes avec qui
-        vous partagez une dette.</td>
+        <td><strong>Compte</strong> : adresse e-mail, mot de passe (enregistré sous forme hachée, irréversible),
+        prénom et nom, photo de profil (facultative), langue et préférences de notification, mode (client ou
+        commerçant).<br>
+        <strong>Si vous choisissez « Continuer avec Google »</strong> : votre nom, votre adresse e-mail,
+        l'identifiant de votre compte Google et l'adresse de sa photo, transmis par Google à la connexion. DEYN ne
+        reçoit ni votre mot de passe Google, ni vos contacts, ni aucune autre donnée de votre compte Google.</td>
+        <td>Vous connecter (adresse et mot de passe, ou compte Google ; un code à usage unique envoyé par e-mail
+        confirme l'adresse à l'inscription et sert en cas de mot de passe oublié ou de suppression du compte),
+        vous identifier auprès des personnes avec qui vous partagez une dette.</td>
       </tr>
       <tr>
         <td><strong>Carnet</strong> : les contacts que vous ajoutez (nom, et si vous les saisissez numéro de
@@ -58,17 +65,20 @@
         <td>Tenir votre carnet ; relier un contact à un compte DEYN par son adresse e-mail ou son code QR.</td>
       </tr>
       <tr>
-        <td><strong>Opérations</strong> : dettes et remboursements (montants, dates, articles, descriptions,
-        statuts, motifs de contestation ou d'annulation), notes privées.</td>
-        <td>Le fonctionnement même du carnet : soldes, historique, confirmation par l'autre personne.</td>
+        <td><strong>Opérations</strong> : dettes et remboursements (montants, dates, articles, descriptions), qui
+        les a saisis, notes privées ; en mode commerçant, la caisse (dépenses, relevés, clôtures), le catalogue
+        d'articles et la liste des salariés.</td>
+        <td>Le fonctionnement même du carnet : soldes, historique, partage avec l'autre personne, caisse et
+        salariés du commerçant.</td>
       </tr>
       <tr>
         <td><strong>Notifications</strong> dans l'application et, si les notifications push sont activées,
         l'identifiant technique de votre appareil.</td>
-        <td>Vous prévenir d'une demande reçue, acceptée, contestée ou d'un remboursement.</td>
+        <td>Vous prévenir d'une dette reçue, modifiée ou supprimée, d'un remboursement, d'une invitation ou d'un
+        retrait de salarié.</td>
       </tr>
       <tr>
-        <td><strong>Journal de sécurité</strong> : qui a créé, modifié, accepté ou annulé quoi, et quand.</td>
+        <td><strong>Journal de sécurité</strong> : qui a créé, modifié ou supprimé quoi, et quand.</td>
         <td>Traçabilité des opérations, prévention des fraudes et règlement d'éventuels différends.</td>
       </tr>
       <tr>
@@ -103,6 +113,11 @@
     <li>Votre carnet de contacts et les noms que vous leur donnez ne sont visibles que par vous.</li>
     <li>Une dette notée pour une personne sans compte DEYN (« note personnelle ») n'est visible que par vous.</li>
     <li>Une dette envoyée à une personne inscrite est visible par vous deux, avec ses remboursements.</li>
+    <li>La caisse d'un commerçant n'est visible que par lui.</li>
+    <li>Les salariés qu'un commerçant invite voient les clients du commerce et ce qu'ils lui doivent, avec les
+    remboursements et le catalogue ; jamais la caisse, les totaux, ce que le commerçant doit, ses notes
+    privées ni les contacts qu'il a marqués « Caché aux salariés ». Chaque opération indique qui l'a saisie.
+    Le commerçant peut retirer un salarié à tout moment.</li>
     <li>Les personnes avec qui vous avez une relation voient votre nom et votre photo de profil. Votre adresse
     e-mail n'est montrée à personne. Votre code QR ne contient ni votre adresse ni votre numéro.</li>
   </ul>
@@ -113,20 +128,25 @@
   <ul>
     <li><strong>Supabase</strong> : base de données, authentification et stockage des photos, sur des serveurs
     situés dans l'Union européenne (Paris, France).</li>
-    <li><strong>Brevo</strong> : envoi des e-mails contenant le code de connexion (Union européenne).</li>
-    <li><strong>Google</strong> : distribution de l'application par Google Play, annonces par Google AdMob et,
-    si les notifications push sont activées, acheminement des notifications par Firebase Cloud Messaging.</li>
+    <li><strong>Brevo</strong> : envoi des e-mails contenant les codes (confirmation de l'adresse, mot de
+    passe oublié, suppression du compte), dans l'Union européenne.</li>
+    <li><strong>Google</strong> : distribution de l'application par Google Play, connexion avec Google si vous
+    la choisissez (Google sait alors que vous utilisez DEYN), annonces par Google AdMob et, si les notifications
+    push sont activées, acheminement des notifications par Firebase Cloud Messaging.</li>
   </ul>
   <p>Les données de votre carnet sont donc hébergées hors du Maroc, dans des pays de l'Union européenne,
   conformément au régime des transferts prévu par la loi n° 09-08 ; les données publicitaires sont traitées par
   Google, y compris hors de l'Union européenne. Toutes les communications sont chiffrées (HTTPS) ; l'accès aux
-  données du carnet est contrôlé par le serveur, chaque utilisateur ne pouvant lire que ce qui le concerne.</p>
+  données du carnet est contrôlé par le serveur, chaque utilisateur ne pouvant lire que ce qui le concerne. Les
+  mots de passe sont enregistrés par Supabase sous forme hachée : personne ne peut les lire. Le téléphone garde
+  seulement la session de connexion, jusqu'à « Se déconnecter ».</p>
 
   <h2>6. Publicité</h2>
   <p>DEYN est gratuite et financée par la publicité, fournie par <strong>Google AdMob</strong> (Google Ireland
-  Limited pour l'Europe, Google LLC ailleurs). Une bannière s'affiche en bas de l'accueil et de la liste des
-  contacts, et une annonce marquée « Annonce » s'insère dans la liste des contacts. Aucune annonce en plein
-  écran, ni sur les écrans de saisie, de confirmation, de code ou de suppression.</p>
+  Limited pour l'Europe, Google LLC ailleurs). Une annonce marquée « Annonce » s'affiche tout en bas de
+  l'accueil et une seule dans la liste des contacts (jamais pendant une recherche) ; une petite bannière s'affiche
+  en bas de l'historique. Aucune annonce en plein écran, ni sur les écrans de saisie, de confirmation, de code ou
+  de suppression.</p>
   <ul>
     <li><strong>Données utilisées par Google</strong> : identifiant publicitaire, adresse IP (qui permet
     d'estimer une position approximative : pays, ville), informations techniques sur le téléphone et
@@ -148,12 +168,12 @@
   <h2>7. Durée de conservation</h2>
   <ul>
     <li>Vos données sont conservées tant que votre compte existe.</li>
-    <li>Une dette ou une note que vous supprimez disparaît de votre carnet ; si elle avait été envoyée à l'autre
-    personne, celle-ci la voit « Annulée ».</li>
+    <li>Une dette ou une note que vous supprimez disparaît de votre carnet ; si elle était partagée, elle
+    disparaît aussi chez l'autre personne, qui en est prévenue. Le journal de sécurité en garde la trace.</li>
     <li>À la suppression du compte : votre profil est anonymisé (« Compte supprimé »), votre carnet, vos notes
-    personnelles, vos notes privées, votre photo, vos notifications et vos appareils sont supprimés, vos demandes
-    en attente sont annulées. Les dettes déjà partagées restent chez l'autre personne, car elles font aussi
-    partie de son carnet.</li>
+    personnelles, vos notes privées, votre photo, vos notifications, vos appareils et votre accès de connexion
+    (mot de passe, lien avec votre compte Google) sont supprimés. Les dettes déjà partagées restent chez
+    l'autre personne, car elles font aussi partie de son carnet.</li>
     <li>Les traces du journal de sécurité sont conservées le temps nécessaire à la sécurité du service et au
     règlement d'éventuels différends.</li>
     <li>Les données publicitaires ne sont pas conservées par DEYN : Google les conserve selon ses propres règles
